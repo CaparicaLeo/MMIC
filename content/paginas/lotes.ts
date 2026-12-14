@@ -29,9 +29,9 @@ export type Lot = {
 export const lotes = {
   /** Inscritos até agora, do contador público. */
   // TODO(confirmar): vem do Ticket Sports quando a integração existir.
-  registrations: 1284,
+  registrations: 2321,
   /** Inscritos adicionados no dia, do contador público. */
-  registrationsToday: 212,
+  registrationsToday: 204,
   /** Origem do contador, exibida ao lado dele. */
   registrationsSource: "atualizado às 14:10 · fonte Ticket Sports",
   /** Vagas totais da edição (regulamento, item 6.1). */
