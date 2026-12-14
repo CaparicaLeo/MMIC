@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { LotCounter, LotTable, TicketButton } from "@/components/editorial/lots";
 import { Block, InfoCard, PageHero, SectionTitle } from "@/components/editorial/primitives";
 import { inscricao } from "@/content/paginas/paginas";
-import { currentLot, lotes } from "@/content/paginas/lotes";
+import { lotes } from "@/content/paginas/lotes";
+import { getInscricoes } from "@/lib/inscricoes";
 
 export const metadata: Metadata = {
   title: "Inscrições",
@@ -12,9 +13,18 @@ export const metadata: Metadata = {
   alternates: { canonical: "/inscricao" },
 };
 
+/**
+ * O contador e os lotes se refazem no máximo a cada 10 minutos (ISR). Precisa
+ * ser literal — o Next lê este valor na compilação. Mantenha igual a
+ * `lotes.revalidateSeconds`.
+ */
+export const revalidate = 600;
+
 /** Página de venda: contador, lote atual, tabela de lotes e regulamento. */
-export default function InscricaoPage() {
+export default async function InscricaoPage() {
   const { hero } = inscricao;
+  const inscricoes = await getInscricoes();
+  const { currentLot } = inscricoes;
   return (
     <>
       <PageHero
@@ -34,13 +44,13 @@ export default function InscricaoPage() {
 
       <Block id="lotes" tone="darker">
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.4fr] lg:items-start">
-          <LotCounter />
+          <LotCounter inscricoes={inscricoes} />
           <div className="flex min-w-0 flex-col gap-8">
             <SectionTitle
               title={`${currentLot.name} até ${lotes.endsLabel(currentLot)}.`}
               description="Vagas e valores de cada lote. O que já encerrou fica riscado na tabela."
             />
-            <LotTable />
+            <LotTable lots={inscricoes.lots} />
           </div>
         </div>
       </Block>

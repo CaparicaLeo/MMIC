@@ -1,15 +1,18 @@
 import { CTAButton } from "@/components/ui/CTAButton";
-import { currentLot, lotes, type Lot } from "@/content/paginas/lotes";
+import { lotes, type LotWithStatus } from "@/content/paginas/lotes";
+import type { Inscricoes } from "@/lib/inscricoes";
 import { cn } from "@/lib/cn";
 
 const brl = (value: number) => lotes.format(value);
 
 /**
- * Contador público + barra das vagas da edição. Os números vêm de lotes.ts;
- * a barra mostra quanto das 10.000 vagas (regulamento, item 6.1) já foi.
+ * Contador público + barra das vagas da edição. Os números vêm de
+ * lib/inscricoes.ts; a barra mostra quanto das 10.000 vagas (regulamento,
+ * item 6.1) já foi.
  */
-export function LotCounter() {
-  const percent = Math.min(100, Math.round((lotes.registrations / lotes.totalSpots) * 100));
+export function LotCounter({ inscricoes }: { inscricoes: Inscricoes }) {
+  const { total, today, source, currentLot } = inscricoes;
+  const percent = Math.min(100, Math.round((total / lotes.totalSpots) * 100));
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
@@ -17,14 +20,14 @@ export function LotCounter() {
         <p className="label-condensed text-[0.68rem] text-text-gray">Inscritos até agora</p>
         <div className="mt-2 flex flex-wrap items-end gap-x-5 gap-y-2">
           <p
-            data-count={lotes.registrations}
+            data-count={total}
             className="headline text-[clamp(4.5rem,13vw,8.5rem)] leading-none text-accent-red tabular-nums"
           >
-            {lotes.registrations.toLocaleString("pt-BR")}
+            {total.toLocaleString("pt-BR")}
           </p>
           <div className="pb-3 text-sm text-text-gray">
-            <p className="font-semibold text-text-white">+{lotes.registrationsToday} hoje</p>
-            <p className="text-xs">{lotes.registrationsSource}</p>
+            {today !== null ? <p className="font-semibold text-text-white">+{today.toLocaleString("pt-BR")} hoje</p> : null}
+            <p className="text-xs">{source}</p>
           </div>
         </div>
       </div>
@@ -78,7 +81,7 @@ export function TicketButton({
 }
 
 /** Tabela de lotes: o lote aberto em vermelho, o encerrado riscado. */
-export function LotTable() {
+export function LotTable({ lots }: { lots: LotWithStatus[] }) {
   return (
     <div className="flex min-w-0 flex-col gap-4">
       <div className="overflow-x-auto border border-white/10">
@@ -94,7 +97,7 @@ export function LotTable() {
             </tr>
           </thead>
           <tbody>
-            {lotes.table.map((lot) => (
+            {lots.map((lot) => (
               <LotRow key={lot.id} lot={lot} />
             ))}
           </tbody>
@@ -105,7 +108,7 @@ export function LotTable() {
   );
 }
 
-function LotRow({ lot }: { lot: Lot }) {
+function LotRow({ lot }: { lot: LotWithStatus }) {
   const isOpen = lot.status === "aberto";
   const isClosed = lot.status === "encerrado";
 

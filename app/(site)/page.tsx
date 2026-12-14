@@ -21,6 +21,13 @@ import {
  * hero, faixa, o que você vai viver, lotes, kit, coleção Zarina, arena, percurso,
  * domingo, Curitiba, concurso, números e os três atalhos do rodapé.
  */
+/**
+ * O contador e os lotes se refazem no máximo a cada 10 minutos (ISR). Precisa
+ * ser literal — o Next lê este valor na compilação. Mantenha igual a
+ * `lotes.revalidateSeconds`.
+ */
+export const revalidate = 600;
+
 export default function HomePage() {
   return (
     <>

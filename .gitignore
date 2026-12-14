@@ -41,3 +41,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# HAR do navegador: carrega senha e cookies de sessão
+*.har

@@ -27,13 +27,15 @@ import {
   inscricao,
   percurso,
 } from "@/content/paginas/paginas";
-import { currentLot, lotes } from "@/content/paginas/lotes";
+import { lotes } from "@/content/paginas/lotes";
+import { getInscricoes } from "@/lib/inscricoes";
 import { getRankedWinners } from "@/content/contestResults";
 import { cn } from "@/lib/cn";
 
 /* ----------------------------------------------------------------- Hero */
 
-export function HomeHero() {
+export async function HomeHero() {
+  const inscricoes = await getInscricoes();
   const { hero } = home;
   return (
     <section
@@ -125,7 +127,7 @@ export function HomeHero() {
           data-hero-card
           className="flex flex-col gap-8 bg-bg-dark/70 p-6 backdrop-blur-sm sm:p-8"
         >
-          <LotCounter />
+          <LotCounter inscricoes={inscricoes} />
         </div>
       </div>
     </section>
@@ -222,8 +224,10 @@ export function HomeAbout() {
 
 /* ----------------------------------------------------------------- Lots */
 
-export function HomeLots() {
+export async function HomeLots() {
   const { lots } = home;
+  const inscricoes = await getInscricoes();
+  const { currentLot } = inscricoes;
   return (
     <Block id="inscricoes" tone="darker">
       <SectionTitle
@@ -244,7 +248,7 @@ export function HomeLots() {
             pendingLabel={inscricao.ticketPendingLabel}
           />
         </div>
-        <LotTable />
+        <LotTable lots={inscricoes.lots} />
       </div>
 
       <div className="mt-16 grid gap-px bg-white/10 md:grid-cols-3">

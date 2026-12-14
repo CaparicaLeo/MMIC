@@ -6,8 +6,9 @@
  * ao seu limite (`closesAt`); aí o seguinte entra com o novo valor. Não há
  * data de encerramento por lote. Cada lote tem dois valores.
  *
- * O contador de inscritos ainda é fixo; quando a venda for integrada ao
- * Ticket Sports, `registrations` passa a vir da API.
+ * O status de cada lote não é escrito à mão: sai da contagem de inscritos
+ * (`lotsFor`). A contagem vem de lib/inscricoes.ts, que usa o piso abaixo
+ * enquanto o Ticket Sports não passar dele.
  */
 
 export type LotStatus = "encerrado" | "aberto" | "proximo" | "ultimo" | null;
@@ -23,17 +24,25 @@ export type Lot = {
   closesAt: number;
   /** Os dois valores do lote, sem as taxas. */
   prices: [number, number];
-  status: LotStatus;
 };
 
+export type LotWithStatus = Lot & { status: LotStatus };
+
 export const lotes = {
-  /** Inscritos até agora, do contador público. */
-  // TODO(confirmar): vem do Ticket Sports quando a integração existir.
-  registrations: 2321,
-  /** Inscritos adicionados no dia, do contador público. */
-  registrationsToday: 204,
-  /** Origem do contador, exibida ao lado dele. */
-  registrationsSource: "atualizado às 14:10 · fonte Ticket Sports",
+  /**
+   * Piso do contador. Soma as reservas feitas fora do Ticket Sports, que ainda
+   * não subiram para lá: o site mostra este número até a contagem do Ticket
+   * Sports passar dele, e a partir daí mostra a do Ticket Sports.
+   */
+  registrationsFloor: {
+    total: 2321,
+    /** "+N hoje" exibido enquanto o piso vale. */
+    today: 204,
+    /** Origem exibida ao lado do contador enquanto o piso vale. */
+    source: "atualizado às 14:10 · fonte Ticket Sports",
+  },
+  /** De quanto em quanto tempo o contador é refeito, em segundos (ISR). */
+  revalidateSeconds: 600,
   /** Vagas totais da edição (regulamento, item 6.1). */
   totalSpots: 10000,
   /** Fim das inscrições (regulamento, item 6.1). */
@@ -67,7 +76,6 @@ export const lotes = {
       spots: 1_500,
       closesAt: 2_000,
       prices: [169.9, 239.9],
-      status: "encerrado",
     },
     {
       id: "lote-2",
@@ -75,7 +83,6 @@ export const lotes = {
       spots: 2_000,
       closesAt: 4_000,
       prices: [179.9, 259.9],
-      status: "aberto",
     },
     {
       id: "lote-3",
@@ -83,7 +90,6 @@ export const lotes = {
       spots: 3_000,
       closesAt: 7_000,
       prices: [189.9, 279.9],
-      status: "proximo",
     },
     {
       id: "lote-4",
@@ -91,7 +97,6 @@ export const lotes = {
       spots: 2_000,
       closesAt: 9_000,
       prices: [209.9, 299.9],
-      status: null,
     },
     {
       id: "lote-5",
@@ -99,7 +104,6 @@ export const lotes = {
       spots: 1_000,
       closesAt: 10_000,
       prices: [229.9, 319.9],
-      status: "ultimo",
     },
   ] satisfies Lot[],
 
@@ -142,5 +146,26 @@ export const lotes = {
   ],
 };
 
-/** O lote aberto: o que o visitante vê no topo da home e da inscrição. */
-export const currentLot = lotes.table.find((lot) => lot.status === "aberto") ?? lotes.table[0];
+/**
+ * Status de cada lote para uma contagem de inscritos: fecha o que já chegou
+ * ao seu limite, abre o primeiro que não chegou, marca o seguinte como
+ * próximo e o último como último.
+ */
+export function lotsFor(registrations: number): LotWithStatus[] {
+  const open = lotes.table.findIndex((lot) => registrations < lot.closesAt);
+  const last = lotes.table.length - 1;
+  return lotes.table.map((lot, index): LotWithStatus => {
+    let status: LotStatus = null;
+    if (open === -1 || index < open) status = "encerrado";
+    else if (index === open) status = "aberto";
+    else if (index === last) status = "ultimo";
+    else if (index === open + 1) status = "proximo";
+    return { ...lot, status };
+  });
+}
+
+/** O lote aberto (ou o último, se todos fecharam): o que aparece no topo. */
+export function currentLotFor(registrations: number): LotWithStatus {
+  const lots = lotsFor(registrations);
+  return lots.find((lot) => lot.status === "aberto") ?? lots[lots.length - 1];
+}
