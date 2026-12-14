@@ -67,7 +67,7 @@ export const lotes = {
       spots: 1_500,
       closesAt: 2_000,
       prices: [169.9, 239.9],
-      status: "aberto",
+      status: "encerrado",
     },
     {
       id: "lote-2",
@@ -75,7 +75,7 @@ export const lotes = {
       spots: 2_000,
       closesAt: 4_000,
       prices: [179.9, 259.9],
-      status: "proximo",
+      status: "aberto",
     },
     {
       id: "lote-3",
@@ -83,7 +83,7 @@ export const lotes = {
       spots: 3_000,
       closesAt: 7_000,
       prices: [189.9, 279.9],
-      status: null,
+      status: "proximo",
     },
     {
       id: "lote-4",

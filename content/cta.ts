@@ -13,7 +13,7 @@ export const finalCta = {
   kicker: `${event.edition} · ${event.year}`,
   title: "Quando o esporte encontra o rock, Curitiba vira o palco.",
   description:
-    "Inscrições abertas no Ticket Sports: o primeiro lote é sempre o mais barato.",
+    "Lote 1 esgotado. Lote 2 aberto no Ticket Sports: garanta antes que vire o Lote 3, mais caro.",
   dateNote: event.dateLabel,
   /** Vai direto para a venda no Ticket Sports (sem link, cai em /inscricao). */
   cta: {
