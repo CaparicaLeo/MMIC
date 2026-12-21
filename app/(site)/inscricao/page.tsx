@@ -48,7 +48,7 @@ export default async function InscricaoPage() {
           <div className="flex min-w-0 flex-col gap-8">
             <SectionTitle
               title={`${currentLot.name} até ${lotes.endsLabel(currentLot)}.`}
-              description="Vagas e valores de cada lote. O que já encerrou fica riscado na tabela."
+              description="Vagas de cada lote e valores por kit e distância. O que já encerrou fica riscado na tabela."
             />
             <LotTable lots={inscricoes.lots} />
           </div>

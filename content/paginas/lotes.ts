@@ -4,7 +4,8 @@
  *
  * Cada lote tem um número de vagas e fecha quando o total de inscritos chega
  * ao seu limite (`closesAt`); aí o seguinte entra com o novo valor. Não há
- * data de encerramento por lote. Cada lote tem dois valores.
+ * data de encerramento por lote. Os valores mudam por kit e por distância
+ * (regulamento, item 6.8).
  *
  * O status de cada lote não é escrito à mão: sai da contagem de inscritos
  * (`lotsFor`). A contagem vem de lib/inscricoes.ts, que usa o piso abaixo
@@ -15,6 +16,9 @@ export type LotStatus = "encerrado" | "aberto" | "proximo" | "ultimo" | null;
 
 export type KitId = "basico" | "plus" | "camarote";
 
+/** Valor de um kit: 5 km e 10 km custam o mesmo, 21 km tem valor próprio. */
+export type KitPrices = { short: number; half: number };
+
 export type Lot = {
   id: string;
   name: string;
@@ -22,8 +26,8 @@ export type Lot = {
   spots: number;
   /** Total de inscritos em que o lote fecha. */
   closesAt: number;
-  /** Os dois valores do lote, sem as taxas. */
-  prices: [number, number];
+  /** Valores de cada kit, sem as taxas. */
+  prices: Record<KitId, KitPrices>;
 };
 
 export type LotWithStatus = Lot & { status: LotStatus };
@@ -68,46 +72,61 @@ export const lotes = {
     },
   ] satisfies { id: KitId; name: string; items: string }[],
 
-  /** Os cinco lotes, em ordem. */
+  /** Colunas de valor da tabela, na ordem de `KitPrices`. */
+  distances: [
+    { id: "short", label: "5 e 10 km" },
+    { id: "half", label: "21 km" },
+  ] satisfies { id: keyof KitPrices; label: string }[],
+
+  /** Os quatro lotes, em ordem (regulamento, item 6.8). */
   table: [
     {
       id: "lote-1",
       name: "Lote 1",
       spots: 1_500,
       closesAt: 2_000,
-      prices: [169.9, 239.9],
+      prices: {
+        basico: { short: 139.9, half: 179.9 },
+        plus: { short: 179.9, half: 199.9 },
+        camarote: { short: 319.9, half: 349.9 },
+      },
     },
     {
       id: "lote-2",
       name: "Lote 2",
       spots: 2_000,
       closesAt: 4_000,
-      prices: [179.9, 259.9],
+      prices: {
+        basico: { short: 179.9, half: 199.9 },
+        plus: { short: 199.9, half: 219.9 },
+        camarote: { short: 349.9, half: 369.9 },
+      },
     },
     {
       id: "lote-3",
       name: "Lote 3",
       spots: 3_000,
       closesAt: 7_000,
-      prices: [189.9, 279.9],
+      prices: {
+        basico: { short: 199.9, half: 219.9 },
+        plus: { short: 239.9, half: 249.9 },
+        camarote: { short: 389.9, half: 399.9 },
+      },
     },
     {
       id: "lote-4",
       name: "Lote 4",
-      spots: 2_000,
-      closesAt: 9_000,
-      prices: [209.9, 299.9],
-    },
-    {
-      id: "lote-5",
-      name: "Lote 5",
-      spots: 1_000,
+      spots: 3_000,
       closesAt: 10_000,
-      prices: [229.9, 319.9],
+      prices: {
+        basico: { short: 219.9, half: 239.9 },
+        plus: { short: 259.9, half: 269.9 },
+        camarote: { short: 409.9, half: 419.9 },
+      },
     },
   ] satisfies Lot[],
 
-  /** Rótulo de cada status, na coluna "Status" da tabela. */
+  /** Rótulo de cada status, na faixa do lote na tabela. */
   statusLabel: {
     encerrado: "Encerrado",
     aberto: "Aberto",
