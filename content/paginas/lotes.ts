@@ -78,7 +78,7 @@ export const lotes = {
     { id: "half", label: "21 km" },
   ] satisfies { id: keyof KitPrices; label: string }[],
 
-  /** Os quatro lotes, em ordem (regulamento, item 6.8). */
+  /** Os cinco lotes, em ordem (regulamento, item 6.8). */
   table: [
     {
       id: "lote-1",
@@ -105,8 +105,8 @@ export const lotes = {
     {
       id: "lote-3",
       name: "Lote 3",
-      spots: 3_000,
-      closesAt: 7_000,
+      spots: 2_000,
+      closesAt: 6_000,
       prices: {
         basico: { short: 199.9, half: 219.9 },
         plus: { short: 239.9, half: 249.9 },
@@ -116,12 +116,23 @@ export const lotes = {
     {
       id: "lote-4",
       name: "Lote 4",
-      spots: 3_000,
-      closesAt: 10_000,
+      spots: 2_000,
+      closesAt: 8_000,
       prices: {
         basico: { short: 219.9, half: 239.9 },
         plus: { short: 259.9, half: 269.9 },
         camarote: { short: 409.9, half: 419.9 },
+      },
+    },
+    {
+      id: "lote-5",
+      name: "Lote 5",
+      spots: 2_000,
+      closesAt: 10_000,
+      prices: {
+        basico: { short: 239.9, half: 259.9 },
+        plus: { short: 279.9, half: 289.9 },
+        camarote: { short: 429.9, half: 439.9 },
       },
     },
   ] satisfies Lot[],
