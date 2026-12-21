@@ -51,7 +51,7 @@ export const inscricao = {
     {
       kicker: "Abaixo",
       title: "Tabela de lotes",
-      text: "Lotes 1 a 5, com as vagas e os valores de cada um. O que encerrou aparece riscado: prova de que o preço sobe.",
+      text: "Lotes 1 a 5, com as vagas e os valores por kit e distância. O que encerrou aparece riscado: prova de que o preço sobe.",
     },
     {
       kicker: "Rodapé",
