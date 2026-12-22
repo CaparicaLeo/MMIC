@@ -69,7 +69,7 @@ export const faq = {
       id: "show",
       question: "Tem show na chegada?",
       answer:
-        "Tem. A programação musical na arena começa às 7h30, com a linha de chegada de frente para o palco. O acesso à arena e ao show é exclusivo dos inscritos e credenciados. O Kit Plus inclui 2 ingressos para o show. A atração principal será anunciada pelos canais oficiais.",
+        "Tem. A programação musical na arena começa às 7h30, com a linha de chegada de frente para o palco. O acesso à arena e ao show é exclusivo dos inscritos e credenciados. Os kits Básico e Plus incluem 2 ingressos para o show. A atração principal será anunciada pelos canais oficiais.",
     },
   ] satisfies FaqItem[],
 };

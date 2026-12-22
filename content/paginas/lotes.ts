@@ -57,7 +57,7 @@ export const lotes = {
     {
       id: "basico",
       name: "Kit Básico",
-      items: "Número de peito e chip eletrônico.",
+      items: "Número de peito, chip eletrônico e 2 ingressos para o show.",
     },
     {
       id: "plus",
@@ -166,7 +166,7 @@ export const lotes = {
     {
       kicker: "Kits",
       title: "Básico, Plus ou Camarote",
-      text: "Básico: número de peito e chip eletrônico. Plus: soma a camiseta oficial e 2 ingressos para o show. Camarote: soma camarote, 2 ingressos para o camarote, ALOHA Recovery, retirada, guarda-volume, banheiro e lounge bar exclusivos (100 vagas).",
+      text: "Básico: número de peito, chip eletrônico e 2 ingressos para o show. Plus: soma a camiseta oficial. Camarote: soma camarote, 2 ingressos para o camarote, ALOHA Recovery, retirada, guarda-volume, banheiro e lounge bar exclusivos (100 vagas).",
     },
     {
       kicker: "Depois da compra",

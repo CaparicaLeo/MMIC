@@ -122,7 +122,7 @@ export const home = {
     items: [
       {
         title: "Três kits",
-        text: "Básico: número de peito e chip eletrônico. Plus: soma a camiseta oficial e 2 ingressos para o show. Camarote: soma camarote, 2 ingressos para o camarote, ALOHA Recovery, retirada, guarda-volume, banheiro e lounge bar exclusivos (100 vagas).",
+        text: "Básico: número de peito, chip eletrônico e 2 ingressos para o show. Plus: soma a camiseta oficial. Camarote: soma camarote, 2 ingressos para o camarote, ALOHA Recovery, retirada, guarda-volume, banheiro e lounge bar exclusivos (100 vagas).",
       },
       {
         title: "Camiseta oficial",
