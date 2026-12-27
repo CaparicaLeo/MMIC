@@ -111,10 +111,8 @@ export async function HomeHero() {
           </div>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
-            <CTAButton
-              href={inscricao.ticketSportsUrl ?? "/inscricao"}
-              size="lg"
-            >
+            {/* Desce até os preços do lote aberto; de lá, o botão leva ao Ticket Sports. */}
+            <CTAButton href="#precos" size="lg">
               Garantir minha vaga
             </CTAButton>
             <CTAButton href="/percurso" variant="outline" size="lg">
@@ -237,7 +235,10 @@ export async function HomeLots() {
         description={lots.description}
       />
 
-      <div className="mt-14 grid gap-12 lg:grid-cols-[0.8fr_1.4fr] lg:items-start">
+      <div
+        id="precos"
+        className="mt-14 grid scroll-mt-28 gap-12 lg:grid-cols-[0.8fr_1.4fr] lg:items-start"
+      >
         <div className="flex min-w-0 flex-col gap-8">
           <p className="headline text-[clamp(2.2rem,4vw,3.4rem)] leading-none">
             <span className="text-accent-red">{currentLot.name}</span> até {lotes.endsLabel(currentLot)}.
