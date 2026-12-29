@@ -104,7 +104,7 @@ export const home = {
     title: "Escolha como você vai viver a Meia.",
     slashWord: "Meia.",
     description:
-      "Você corre por Curitiba e termina num show de rock na linha de chegada. Todo kit já vem com 2 ingressos, para dividir a festa com quem você quiser.",
+      "Você corre por Curitiba e termina num show de rock na linha de chegada. Todo kit já vem com 2 ingressos, para levar mais 2 convidados.",
     /** Botão que abre a tabela completa dos lotes. */
     allLots: "Ver os valores de todos os lotes",
   },
