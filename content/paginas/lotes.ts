@@ -39,12 +39,14 @@ export const lotes = {
    * Sports passar dele, e a partir daí mostra a do Ticket Sports.
    */
   registrationsFloor: {
-    total: 2321,
-    /** "+N hoje" exibido enquanto o piso vale. */
-    today: 204,
-    /** Origem exibida ao lado do contador enquanto o piso vale. */
-    source: "atualizado às 14:10 · fonte Ticket Sports",
+    total: 2021,
+    /** "+N hoje" enquanto o piso vale: sem fonte ao vivo, não mostra. */
+    today: null as number | null,
+    /** Origem ao lado do contador enquanto o piso vale: sem fonte ao vivo, vazio. */
+    source: "",
   },
+  /** O piso é fixo, então aparece arredondado para baixo: 2.021 vira "+2.000". */
+  floorLabel: (total: number) => `+${(Math.floor(total / 1000) * 1000).toLocaleString("pt-BR")}`,
   /** De quanto em quanto tempo o contador é refeito, em segundos (ISR). */
   revalidateSeconds: 600,
   /** Vagas totais da edição (regulamento, item 6.1). */
@@ -71,6 +73,28 @@ export const lotes = {
         "Número de peito, chip eletrônico, camiseta oficial, camarote, 2 ingressos para o camarote, ALOHA Recovery, retirada de kit, guarda-volume, banheiro e lounge bar exclusivos. Limitado a 100 vagas.",
     },
   ] satisfies { id: KitId; name: string; items: string }[],
+
+  /** Cartões do lote aberto na home, na ordem em que aparecem. */
+  showcase: [
+    {
+      id: "plus",
+      text: "Camiseta oficial da sua distância, 2 ingressos para o show, número de peito e chip.",
+      cta: "Quero o Kit Plus",
+      highlight: true,
+    },
+    {
+      id: "basico",
+      text: "2 ingressos para o show, número de peito e chip.",
+      cta: "Quero o Kit Básico",
+      highlight: false,
+    },
+    {
+      id: "camarote",
+      text: "Tudo do Plus, com 2 ingressos para o camarote, recovery, lounge bar, guarda-volume e banheiro exclusivos. São 100 vagas.",
+      cta: "Quero o Camarote",
+      highlight: false,
+    },
+  ] satisfies { id: KitId; text: string; cta: string; highlight: boolean }[],
 
   /** Colunas de valor da tabela, na ordem de `KitPrices`. */
   distances: [

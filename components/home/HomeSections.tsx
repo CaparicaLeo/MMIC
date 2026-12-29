@@ -17,7 +17,7 @@ import {
 import {
   LotCounter,
   LotTable,
-  TicketButton,
+  OpenLotKits,
 } from "@/components/editorial/lots";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { home } from "@/content/paginas/home";
@@ -235,21 +235,26 @@ export async function HomeLots() {
         description={lots.description}
       />
 
-      <div
-        id="precos"
-        className="mt-14 grid scroll-mt-28 gap-12 lg:grid-cols-[0.8fr_1.4fr] lg:items-start"
-      >
-        <div className="flex min-w-0 flex-col gap-8">
-          <p className="headline text-[clamp(2.2rem,4vw,3.4rem)] leading-none">
-            <span className="text-accent-red">{currentLot.name}</span> até {lotes.endsLabel(currentLot)}.
-          </p>
-          <TicketButton
-            href={inscricao.ticketSportsUrl}
-            label={lots.cta}
-            pendingLabel={inscricao.ticketPendingLabel}
-          />
-        </div>
-        <LotTable lots={inscricoes.lots} />
+      <div id="precos" className="mt-12 flex scroll-mt-28 flex-col gap-6">
+        <p className="label-condensed text-sm text-text-white">
+          <span className="text-accent-red">{currentLot.name} aberto</span> · valores mais taxas
+        </p>
+        <OpenLotKits
+          lot={currentLot}
+          href={inscricao.ticketSportsUrl}
+          pendingLabel={inscricao.ticketPendingLabel}
+        />
+        <details className="group mt-2 border-t border-white/10 pt-5">
+          <summary className="label-condensed flex cursor-pointer list-none items-center justify-between gap-4 py-2 text-xs text-text-white [&::-webkit-details-marker]:hidden">
+            {lots.allLots}
+            <span aria-hidden className="text-xl leading-none transition-transform group-open:rotate-45">
+              +
+            </span>
+          </summary>
+          <div className="mt-6">
+            <LotTable lots={inscricoes.lots} />
+          </div>
+        </details>
       </div>
 
       <div className="mt-16 grid gap-px bg-white/10 md:grid-cols-3">
