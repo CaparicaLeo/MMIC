@@ -28,7 +28,7 @@ export const faq = {
       id: "inscricao",
       question: "Qual é a política de inscrição?",
       answer:
-        "A inscrição é pessoal e nominal. A transferência de titularidade pode ser feita até 20/05/2027, com taxa de R$ 50,00 via Pix. Pessoas com 60 anos ou mais pagam 50%. Não há cupons de desconto.",
+        "A inscrição é pessoal e nominal. A transferência de titularidade pode ser feita até 20/05/2027, com taxa de R$ 50,00 via Pix. Pessoas com 60 anos ou mais pagam 50%.",
     },
 {
         id: "data",
@@ -69,7 +69,7 @@ export const faq = {
       id: "show",
       question: "Tem show na chegada?",
       answer:
-        "Tem. A programação musical na arena começa às 7h30, com a linha de chegada de frente para o palco. O acesso à arena e ao show é exclusivo dos inscritos e credenciados. Os kits Básico e Plus incluem 2 ingressos para o show, para 2 convidados além de quem corre. A atração principal será anunciada pelos canais oficiais.",
+        "Tem. A programação musical na arena começa às 7h30, com a linha de chegada de frente para o palco. O acesso à arena e ao show é exclusivo dos inscritos, de 2 convidados por inscrição paga e dos credenciados. Os kits Básico e Plus incluem 2 ingressos para o show, para 2 convidados além de quem corre. A atração principal será anunciada pelos canais oficiais.",
     },
   ] satisfies FaqItem[],
 };
