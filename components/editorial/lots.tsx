@@ -20,7 +20,7 @@ export function LotCounter({ inscricoes }: { inscricoes: Inscricoes }) {
         <p className="label-condensed text-[0.68rem] text-text-gray">Inscritos até agora</p>
         <div className="mt-2 flex flex-wrap items-end gap-x-5 gap-y-2">
           <p
-            data-count={total}
+            data-count={live ? total : undefined}
             className="headline text-[clamp(4.5rem,13vw,8.5rem)] leading-none text-accent-red tabular-nums"
           >
             {live ? total.toLocaleString("pt-BR") : lotes.floorLabel(total)}
