@@ -177,7 +177,7 @@ export const contest = {
       kicker: "Sobre a prova",
       title: "Uma corrida que termina em palco.",
       description:
-        "A edição 2027 leva a assinatura Rock Edition e o mote “Curitiba no volume máximo”: a prova começa correndo e termina em festival, com show aberto ao público.",
+        "A edição 2027 leva a assinatura Rock Edition e o mote “Curitiba no volume máximo”: a prova começa correndo e termina em festival, com show para quem corre e mais 2 convidados.",
     } satisfies SectionIntro,
     items: [
       {
