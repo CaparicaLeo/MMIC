@@ -11,7 +11,7 @@ const brl = (value: number) => lotes.format(value);
  * item 6.1) já foi.
  */
 export function LotCounter({ inscricoes }: { inscricoes: Inscricoes }) {
-  const { total, today, source, currentLot } = inscricoes;
+  const { total, today, source, live, currentLot } = inscricoes;
   const percent = Math.min(100, Math.round((total / lotes.totalSpots) * 100));
 
   return (
@@ -20,15 +20,17 @@ export function LotCounter({ inscricoes }: { inscricoes: Inscricoes }) {
         <p className="label-condensed text-[0.68rem] text-text-gray">Inscritos até agora</p>
         <div className="mt-2 flex flex-wrap items-end gap-x-5 gap-y-2">
           <p
-            data-count={total}
+            data-count={live ? total : undefined}
             className="headline text-[clamp(4.5rem,13vw,8.5rem)] leading-none text-accent-red tabular-nums"
           >
-            {total.toLocaleString("pt-BR")}
+            {live ? total.toLocaleString("pt-BR") : lotes.floorLabel(total)}
           </p>
-          <div className="pb-3 text-sm text-text-gray">
-            {today !== null ? <p className="font-semibold text-text-white">+{today.toLocaleString("pt-BR")} hoje</p> : null}
-            <p className="text-xs">{source}</p>
-          </div>
+          {today !== null || source ? (
+            <div className="pb-3 text-sm text-text-gray">
+              {today !== null ? <p className="font-semibold text-text-white">+{today.toLocaleString("pt-BR")} hoje</p> : null}
+              {source ? <p className="text-xs">{source}</p> : null}
+            </div>
+          ) : null}
         </div>
       </div>
 
@@ -77,6 +79,67 @@ export function TicketButton({
     >
       {pendingLabel}
     </span>
+  );
+}
+
+/**
+ * Preços do lote aberto, um cartão por kit, cada um com o seu botão. É o que a
+ * pessoa vê ao tocar em "Garantir minha vaga": o preço que ela paga hoje, sem
+ * passar antes pelo lote encerrado nem pelos próximos.
+ */
+export function OpenLotKits({
+  lot,
+  href,
+  pendingLabel,
+}: {
+  lot: LotWithStatus;
+  href: string | null;
+  pendingLabel: string;
+}) {
+  return (
+    <ul className="grid gap-4 lg:grid-cols-3">
+      {lotes.showcase.map((item) => {
+        const kit = lotes.kits.find((k) => k.id === item.id)!;
+        const prices = lot.prices[item.id];
+        return (
+          <li
+            key={item.id}
+            className={cn(
+              "flex flex-col gap-6 border bg-[#141414] p-6 sm:p-7",
+              item.highlight ? "border-accent-red" : "border-white/10",
+            )}
+          >
+            <div>
+              <p className="headline text-[2rem] leading-none">{kit.name}</p>
+              <p className="mt-3 text-sm leading-relaxed text-text-gray">{item.text}</p>
+            </div>
+            <dl className="mt-auto grid grid-cols-2 gap-4 border-t border-white/10 pt-5">
+              {lotes.distances.map((distance) => (
+                <div key={distance.id}>
+                  <dt className="label-condensed text-[0.7rem] text-text-gray">{distance.label}</dt>
+                  <dd className="headline mt-2 text-[1.7rem] leading-none whitespace-nowrap tabular-nums">
+                    {brl(prices[distance.id])}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            {href ? (
+              <CTAButton
+                href={href}
+                size="md"
+                variant={item.highlight ? "primary" : "outline"}
+                animateIn={false}
+                className="w-full"
+              >
+                {item.cta}
+              </CTAButton>
+            ) : (
+              <TicketButton href={null} label={item.cta} pendingLabel={pendingLabel} />
+            )}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

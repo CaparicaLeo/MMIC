@@ -25,7 +25,7 @@ export const home = {
     slashWord: "Curitiba.",
     /** Linha fina e espaçada entre "Maratona" e "de Curitiba." (índice da linha de cima). */
     tagline: { text: "Internacional", after: 1 },
-    lines: ["21,097 km pela cidade modelo.", "Show na linha de chegada."],
+    lines: ["21, 10 e 5 km pela cidade modelo.", "Show na linha de chegada."],
     brand: "Um evento Thomé & Santos.",
     background: img(
       "/images/fotos/pelotao-noite-largo.webp",
@@ -100,12 +100,13 @@ export const home = {
   },
 
   lots: {
-    kicker: "Inscrições · lotes por vagas",
-    title: "Foi dada a largada. Quem chega primeiro, paga menos.",
-    slashWord: "menos.",
+    kicker: "Inscrições abertas · 5, 10 e 21 km",
+    title: "Escolha como você vai viver a Meia.",
+    slashWord: "Meia.",
     description:
-      "Aqui é igual show: cada lote tem um número de vagas, e quando acaba, o preço sobe. Não tem data, tem fila. Quem garante agora corre pelo menor preço que a Meia vai ter.",
-    cta: "Garantir minha vaga",
+      "Você corre por Curitiba e termina num show de rock na linha de chegada. Todo kit já vem com 2 ingressos, para dividir a festa com quem você quiser.",
+    /** Botão que abre a tabela completa dos lotes. */
+    allLots: "Ver os valores de todos os lotes",
   },
 
   kit: {
